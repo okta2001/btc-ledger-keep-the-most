@@ -125,6 +125,7 @@ class Bot {
     const tt = t as number;
     const o = BigInt(open);
     const k = BigInt(close);
+    if (o <= 0n || k <= 0n) return HOLD; // a non-positive price is malformed data, not a candle
     // A new step begins: the equity at the previous step's closes joins the peak record.
     if (this.lastT === null || tt > this.lastT) {
       if (this.lastT !== null) {
