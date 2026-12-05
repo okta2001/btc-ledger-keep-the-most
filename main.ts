@@ -97,6 +97,7 @@ class Bot {
   private sellAll(asset: string, t: number, close: bigint): object {
     const held = this.qty.get(asset) ?? 0n;
     if (held <= 0n) return HOLD;
+    if (close <= 0n) return HOLD; // never divide by a non-positive close (decide() guards it too)
     const q = (this.equity() * PBTC) / close;
     if (q === 0n) return HOLD;
     this.pending.set(asset, { side: 'sell', amount: q >= held ? held : q, t });
